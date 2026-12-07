@@ -37,6 +37,12 @@ object Form3: TForm3
     Appearance.OutgoingColor = xFFE4EFFF
     Appearance.TextColor = xFF202936
     Appearance.AccentColor = xFF1766C2
+    Appearance.SelectionColor = xFFB0D2FC
+    Appearance.AttachmentColor = xFFE8EDF4
+    Appearance.ImagePlaceholderColor = xFFDFE5ED
+    Appearance.ScrollThumbColor = xFF8A96A8
+    Appearance.TableHeaderColor = xFFE9EFF7
+    Appearance.TableBorderColor = xFFC5D0DE
     Appearance.FontName = 'Arial'
     Appearance.SenderFontSize = 11.000000000000000000
     Appearance.StatusFontName = 'Arial'
@@ -52,7 +58,7 @@ object Form3: TForm3
   object Panel1: TPanel
     Align = Top
     Size.Width = 824.000000000000000000
-    Size.Height = 164.000000000000000000
+    Size.Height = 121.000000000000000000
     Size.PlatformDefault = False
     TabOrder = 3
     object ServiceLabel: TLabel
@@ -65,6 +71,10 @@ object Form3: TForm3
       TabOrder = 0
     end
     object ServiceComboBox: TComboBox
+      Items.Strings = (
+        'OpenAI'
+        'Gemini'
+        'Grok')
       Position.X = 16.000000000000000000
       Position.Y = 40.000000000000000000
       Size.Width = 200.000000000000000000
@@ -124,17 +134,6 @@ object Form3: TForm3
       TabOrder = 6
       Text = 'File generation'
       OnChange = FeatureCheckBoxChange
-    end
-    object FeatureSupportLabel: TLabel
-      Anchors = [akLeft, akTop, akRight]
-      Position.X = 16.000000000000000000
-      Position.Y = 120.000000000000000000
-      Size.Width = 792.000000000000000000
-      Size.Height = 32.000000000000000000
-      Size.PlatformDefault = False
-      TabOrder = 7
-      Text = 'Some services and models do not support these features. Consult the documentation for service and model capabilities.'
-      TextSettings.WordWrap = True
     end
   end
   object TMSMCPCloudAI1: TTMSMCPCloudAI

@@ -4,14 +4,13 @@ interface
 
 uses
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
-  System.JSON,
-  FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
-  TMS.MCP.ChatView, FMX.Controls.Presentation, FMX.StdCtrls,
+  System.JSON, FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
+  FMX.Controls.Presentation, FMX.StdCtrls,
   TMS.MCP.CustomComponent, TMS.MCP.CloudBase, TMS.MCP.CloudAI,
   FMX.ListBox, FMX.Edit, FMX.Layouts, FMX.Memo, FMX.ScrollBox,
   FMX.TMSFNCPlanner, FMX.TMSFNCPlannerData, UPlannerTools, FMX.Memo.Types,
   FMX.TMSFNCTypes, FMX.TMSFNCUtils, FMX.TMSFNCGraphics, FMX.TMSFNCGraphicsTypes,
-  FMX.TMSFNCCustomControl, FMX.TMSFNCPlannerBase;
+  FMX.TMSFNCCustomControl, FMX.TMSFNCPlannerBase, FMX.MCP.ChatView;
 
 type
   TForm3 = class(TForm)
@@ -81,9 +80,7 @@ const
 procedure TForm3.FormCreate(Sender: TObject);
 begin
   LoadAPIKeys;
-  ServiceComboBox.Items.Assign(TMSMCPCloudAI1.GetServices(True));
-  ServiceComboBox.ItemIndex := ServiceComboBox.Items.IndexOfObject(TObject(NativeInt(TMSMCPCloudAI1.Service)));
-  ServiceComboBoxChange(ServiceComboBox);
+  ServiceComboBox.ItemIndex := 0;
   FTools := TPlannerTools.Create(Self);
   FTools.Name := 'PlannerTools';
   FTools.Planner := Planner1;
@@ -434,11 +431,6 @@ begin
     aiOpenAI: Result := TMSMCPCloudAI1.APIKeys.OpenAI;
     aiGemini: Result := TMSMCPCloudAI1.APIKeys.Gemini;
     aiGrok: Result := TMSMCPCloudAI1.APIKeys.Grok;
-    aiClaude: Result := TMSMCPCloudAI1.APIKeys.Claude;
-    aiPerplexity: Result := TMSMCPCloudAI1.APIKeys.Perplexity;
-    aiMistral: Result := TMSMCPCloudAI1.APIKeys.Mistral;
-    aiDeepSeek: Result := TMSMCPCloudAI1.APIKeys.DeepSeek;
-    aiOpenRouter: Result := TMSMCPCloudAI1.APIKeys.OpenRouter;
   end;
 end;
 
@@ -447,7 +439,12 @@ begin
   if ServiceComboBox.ItemIndex < 0 then
     Exit;
 
-  TMSMCPCloudAI1.Service := TTMSMCPCloudAIService(NativeInt( ServiceComboBox.Items.Objects[ServiceComboBox.ItemIndex]));
+  case ServiceComboBox.ItemIndex of
+    0: TMSMCPCloudAI1.Service := aiOpenAI;
+    1: TMSMCPCloudAI1.Service := aiGemini;
+    2: TMSMCPCloudAI1.Service := aiGrok;
+  end;
+
   FUpdatingAPIKey := True;
   try
     APIKeyEdit.Enabled := not (TMSMCPCloudAI1.Service in [aiOllama, aiLlamaCpp]);
@@ -473,11 +470,6 @@ begin
     aiOpenAI: TMSMCPCloudAI1.APIKeys.OpenAI := Key;
     aiGemini: TMSMCPCloudAI1.APIKeys.Gemini := Key;
     aiGrok: TMSMCPCloudAI1.APIKeys.Grok := Key;
-    aiClaude: TMSMCPCloudAI1.APIKeys.Claude := Key;
-    aiPerplexity: TMSMCPCloudAI1.APIKeys.Perplexity := Key;
-    aiMistral: TMSMCPCloudAI1.APIKeys.Mistral := Key;
-    aiDeepSeek: TMSMCPCloudAI1.APIKeys.DeepSeek := Key;
-    aiOpenRouter: TMSMCPCloudAI1.APIKeys.OpenRouter := Key;
   end;
 end;
 

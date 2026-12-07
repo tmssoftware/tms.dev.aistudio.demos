@@ -5,9 +5,8 @@ interface
 uses
   System.SysUtils, System.Types, System.UITypes, System.Classes, System.Variants,
   FMX.Types, FMX.Controls, FMX.Forms, FMX.Graphics, FMX.Dialogs,
-  TMS.MCP.ChatView, FMX.Controls.Presentation, FMX.StdCtrls,
-  TMS.MCP.CustomComponent, TMS.MCP.CloudBase, TMS.MCP.CloudAI,
-  FMX.ListBox, FMX.Edit;
+  FMX.Controls.Presentation, FMX.StdCtrls, TMS.MCP.CustomComponent,
+  TMS.MCP.CloudBase, TMS.MCP.CloudAI, FMX.ListBox, FMX.Edit, FMX.MCP.ChatView;
 
 type
   TForm3 = class(TForm)
@@ -21,7 +20,6 @@ type
     InteractionsCheckBox: TCheckBox;
     ImageGenerationCheckBox: TCheckBox;
     FileGenerationCheckBox: TCheckBox;
-    FeatureSupportLabel: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure ServiceComboBoxChange(Sender: TObject);
     procedure APIKeyEditChangeTracking(Sender: TObject);
@@ -47,10 +45,7 @@ uses
 procedure TForm3.FormCreate(Sender: TObject);
 begin
   LoadAPIKeys;
-  ServiceComboBox.Items.Assign(TMSMCPCloudAI1.GetServices);
-  ServiceComboBox.ItemIndex := ServiceComboBox.Items.IndexOfObject(
-    TObject(NativeInt(TMSMCPCloudAI1.Service)));
-  ServiceComboBoxChange(ServiceComboBox);
+  ServiceComboBox.ItemIndex := 0;
   InteractionsCheckBox.IsChecked := TMSMCPChatView1.Interaction.EnableCloudAIInteractions;
   ImageGenerationCheckBox.IsChecked := TMSMCPChatView1.Interaction.EnableCloudAIImageGeneration;
   FileGenerationCheckBox.IsChecked := TMSMCPChatView1.Interaction.EnableCloudAIFileCreation;
@@ -105,11 +100,6 @@ begin
       aiOpenAI: Result := APIKeys.OpenAI;
       aiGemini: Result := APIKeys.Gemini;
       aiGrok: Result := APIKeys.Grok;
-      aiClaude: Result := APIKeys.Claude;
-      aiPerplexity: Result := APIKeys.Perplexity;
-      aiMistral: Result := APIKeys.Mistral;
-      aiDeepSeek: Result := APIKeys.DeepSeek;
-      aiOpenRouter: Result := APIKeys.OpenRouter;
     end;
 end;
 
@@ -118,11 +108,14 @@ begin
   if ServiceComboBox.ItemIndex < 0 then
     Exit;
 
-  TMSMCPCloudAI1.Service := TTMSMCPCloudAIService(NativeInt(
-    ServiceComboBox.Items.Objects[ServiceComboBox.ItemIndex]));
+  case ServiceComboBox.ItemIndex of
+    0: TMSMCPCloudAI1.Service := aiOpenAI;
+    1: TMSMCPCloudAI1.Service := aiGemini;
+    2: TMSMCPCloudAI1.Service := aiGrok;
+  end;
+
   FUpdatingAPIKey := True;
   try
-    APIKeyEdit.Enabled := not (TMSMCPCloudAI1.Service in [aiOllama, aiLlamaCpp]);
     APIKeyEdit.Text := CurrentAPIKey;
     if APIKeyEdit.Enabled then
       APIKeyEdit.TextPrompt := 'Enter API key'
@@ -147,11 +140,6 @@ begin
       aiOpenAI: APIKeys.OpenAI := Key;
       aiGemini: APIKeys.Gemini := Key;
       aiGrok: APIKeys.Grok := Key;
-      aiClaude: APIKeys.Claude := Key;
-      aiPerplexity: APIKeys.Perplexity := Key;
-      aiMistral: APIKeys.Mistral := Key;
-      aiDeepSeek: APIKeys.DeepSeek := Key;
-      aiOpenRouter: APIKeys.OpenRouter := Key;
     end;
 end;
 

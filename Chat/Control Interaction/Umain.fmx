@@ -53,6 +53,12 @@ object Form3: TForm3
         Appearance.OutgoingColor = xFFE4EFFF
         Appearance.TextColor = xFF202936
         Appearance.AccentColor = xFF1766C2
+        Appearance.SelectionColor = xFFB0D2FC
+        Appearance.AttachmentColor = xFFE8EDF4
+        Appearance.ImagePlaceholderColor = xFFDFE5ED
+        Appearance.ScrollThumbColor = xFF8A96A8
+        Appearance.TableHeaderColor = xFFE9EFF7
+        Appearance.TableBorderColor = xFFC5D0DE
         Appearance.FontName = 'Arial'
         Appearance.SenderFontSize = 11.000000000000000000
         Appearance.StatusFontName = 'Arial'
@@ -137,8 +143,8 @@ object Form3: TForm3
           Size.Height = 144.000000000000000000
           Size.PlatformDefault = False
           Visible = False
-          Viewport.Width = 974.000000000000000000
-          Viewport.Height = 144.000000000000000000
+          Viewport.Width = 970.000000000000000000
+          Viewport.Height = 140.000000000000000000
         end
       end
       object Planner1: TTMSFNCPlanner
@@ -417,6 +423,10 @@ object Form3: TForm3
       TabOrder = 0
     end
     object ServiceComboBox: TComboBox
+      Items.Strings = (
+        'OpenAI'
+        'Gemini'
+        'Grok')
       Position.X = 16.000000000000000000
       Position.Y = 40.000000000000000000
       Size.Width = 200.000000000000000000
